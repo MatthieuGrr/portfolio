@@ -87,5 +87,5 @@ Le plus long n'a pas été le firmware mais le capteur de portion : j'ai d'abord
 
 Reste à faire :
 - suivre la revue des trois contributions envoyées au projet OpenBeken ;
-- exploiter le second capteur infrarouge (PA13), lu par le firmware d'origine mais jamais utilisé, pour vérifier que les croquettes tombent vraiment ;
+- regarder ce qui est branché sur la broche PA13 : le firmware d’origine la lit sans jamais s’en servir, peut-être un capteur de sortie qui permettrait de vérifier que les croquettes tombent vraiment ;
 - une notification sur téléphone en cas de blocage ou de réservoir vide.
