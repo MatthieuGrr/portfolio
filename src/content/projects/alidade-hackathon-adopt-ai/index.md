@@ -26,10 +26,10 @@ model3d:
     - { label: Caméra RealSense D435i, detail: Les yeux de LUCID, position: 0.05m 0.181m 0m, normal: 1m 0m 0m }
     - { label: LiDAR RPLIDAR C1, detail: Juge de l’odométrie, position: -0.099m 0.218m 0m }
     - { label: Jetson AGX Orin, detail: L’ordinateur de l’équipe, position: -0.015m 0.155m 0m }
-    - { label: Pupitre de sécurité, detail: 'Arrêt d’urgence, interrupteur, fusible', position: -0.13m 0.164m -0.068m }
+    - { label: Pupitre de sécurité, detail: 'Arrêt d’urgence, interrupteur, fusible', position: -0.13m 0.164m 0.068m }
     - { label: Batterie 20 V, detail: 'Batterie d’outillage, échangeable à chaud', position: -0.198m 0.11m 0m, normal: -1m 0m 0m }
-    - { label: Boîtier électronique, detail: 'Pico 2, driver moteurs, mesure du courant', position: -0.11m 0.06m 0.146m, normal: 0m 0m 1m }
-    - { label: Motorisation, detail: Motoréducteurs planétaires et codeurs, position: 0m 0.05m 0.168m, normal: 0m 0m 1m }
+    - { label: Boîtier électronique, detail: 'Pico 2, driver moteurs, mesure du courant', position: -0.028m 0.06m 0m, normal: 1m 0m 0m }
+    - { label: Motorisation, detail: Motoréducteurs planétaires et codeurs, position: 0.025m 0.055m 0.093m, normal: 1m 0m 0m }
 ---
 
 ## Le contexte
