@@ -1,6 +1,6 @@
 ---
 title: Alidade v2, plateforme clé en main pour un hackathon défense
-summary: Alidade reconstruit comme robot réel de LUCID au Humanoid Defense Robot Hackathon. Robot, firmware, simulation MuJoCo recalée sur le réel et documentation, livrés prêts à l’emploi : il suffisait d’y brancher la Jetson.
+summary: 'Alidade reconstruit comme robot réel de LUCID au Humanoid Defense Robot Hackathon. Robot, firmware, simulation MuJoCo recalée sur le réel et documentation, livrés prêts à l’emploi : il suffisait d’y brancher la Jetson.'
 date: 2026-12-04
 category: Robotique
 tags: [Pico 2, C, MuJoCo, Jetson AGX Orin, Onshape, Python, Électronique de puissance]
@@ -33,7 +33,7 @@ gallery:
 
 Du 2 au 4 décembre 2026, l’Agence de l’innovation de défense et Artefact organisaient au Grand Palais, dans le cadre d’Adopt AI, le **Humanoid Defense Robot Hackathon** : 14 équipes, trois jours, deux épreuves. Sur le track 1, « Navigation et mobilité en terrain hostile », une équipe de **PHARE**, le projet de robot humanoïde du club robotique de l’ENSTA, a présenté **LUCID** (*Latent Unified Contextual Inference for Dynamics*) : une approche par modèles du monde, où le robot imagine les conséquences physiques de ses actions avant de choisir sa trajectoire.
 
-**Alidade est l’un des robots réels de LUCID.** Le hackathon étant réservé aux étudiants, mon rôle a été de fournir tout ce qui se trouve sous les algorithmes : robot, bas niveau, simulation et documentation, conçus sur mesure pour l’équipe. Le cahier des charges tenait en une phrase : le jour J, on branche la Jetson AGX Orin, et ça marche.
+**Alidade est l’un des robots réels de LUCID.** Le hackathon étant réservé aux étudiants, Alidade a été livré avec tout ce qui se trouve sous les algorithmes : robot, bas niveau, simulation et documentation, conçus sur mesure pour l’équipe. Le cahier des charges tenait en une phrase : le jour J, on branche la Jetson AGX Orin, et ça marche.
 
 Résultat : **plus de 30 heures de fonctionnement continu** pendant l’événement, sans une seule panne.
 
