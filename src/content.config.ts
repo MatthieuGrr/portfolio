@@ -43,6 +43,23 @@ const projects = defineCollection({
           }),
         )
         .default([]),
+      // Modèle 3D interactif (glTF dans public/), affiché en tête à la place de la photo de couverture
+      model3d: z
+        .object({
+          src: z.string(),
+          alt: z.string(),
+          hotspots: z
+            .array(
+              z.object({
+                label: z.string(),
+                detail: z.string().optional(),
+                position: z.string(),
+                normal: z.string().default('0m 1m 0m'),
+              }),
+            )
+            .default([]),
+        })
+        .optional(),
       gallery: z
         .array(z.object({ src: image(), alt: z.string(), caption: z.string().optional() }))
         .default([]),

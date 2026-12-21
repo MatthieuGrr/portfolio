@@ -19,7 +19,19 @@ stats:
   - { value: '130+', label: 'tests automatisés du firmware' }
 links:
   - { label: 'Firmware Pico 2 (v2.2.1)', url: 'https://github.com/MatthieuGrr/diffdrive_pico_firmware', kind: code }
+model3d:
+  src: /models/alidade-v2.glb
+  alt: Modèle 3D interactif d’Alidade v2, issu de la CAO Onshape
+  hotspots:
+    - { label: Caméra RealSense D435i, detail: Les yeux de LUCID, position: 0.05m 0.181m 0m, normal: 1m 0m 0m }
+    - { label: LiDAR RPLIDAR C1, detail: Juge de l’odométrie, position: -0.099m 0.218m 0m }
+    - { label: Jetson AGX Orin, detail: L’ordinateur de l’équipe, position: -0.015m 0.155m 0m }
+    - { label: Pupitre de sécurité, detail: 'Arrêt d’urgence, interrupteur, fusible', position: -0.13m 0.164m -0.068m }
+    - { label: Batterie 20 V, detail: 'Batterie d’outillage, échangeable à chaud', position: -0.198m 0.11m 0m, normal: -1m 0m 0m }
+    - { label: Boîtier électronique, detail: 'Pico 2, driver moteurs, mesure du courant', position: -0.11m 0.06m 0.146m, normal: 0m 0m 1m }
+    - { label: Motorisation, detail: Motoréducteurs planétaires et codeurs, position: 0m 0.05m 0.168m, normal: 0m 0m 1m }
 gallery:
+  - { src: ./cover.jpg, alt: 'Alidade v2 sur une table basse, LiDAR sur le dessus, caméra RealSense sur son arceau blanc et pupitre d’arrêt d’urgence à l’arrière', caption: 'Alidade v2, le robot réel' }
   - { src: ./hackathon-roulage.jpg, alt: 'Alidade roule sur le sol de la salle du hackathon, des équipes travaillent aux tables en arrière-plan', caption: 'Grand Palais, décembre 2026' }
   - { src: ./lucid-reel.jpg, alt: 'Image de la vidéo du pitch LUCID : vue caméra d’Alidade devant une valise, trajectoires candidates en bleu et trajectoire choisie en vert', caption: 'LUCID sur Alidade' }
   - { src: ./lucid-simulation.jpg, alt: 'Même type de vue en simulation, sur un terrain forestier', caption: 'LUCID en simulation' }
@@ -49,29 +61,7 @@ Alidade existait déjà comme plateforme d’apprentissage sous ROS 2 ([premier 
 
 ## Une plateforme sur mesure
 
-Rien à câbler, rien à régler, rien à deviner : l’équipe devait pouvoir se consacrer entièrement à ses algorithmes.
-
-<div class="viewer3d">
-<model-viewer src="/models/alidade-v2.glb" alt="Modèle 3D interactif d’Alidade v2, issu de la CAO Onshape" camera-controls touch-action="pan-y" camera-orbit="50deg 70deg auto" min-camera-orbit="auto auto 0.25m" shadow-intensity="1" shadow-softness="0.8" environment-image="neutral" exposure="0.9" interaction-prompt="auto" loading="lazy">
-<button class="hotspot" slot="hotspot-1" data-position="0.05m 0.181m 0m" data-normal="1m 0m 0m" data-visibility-attribute="visible"><span class="hs-dot">1</span><span class="hs-text"><b>Caméra RealSense D435i</b><small>Profondeur et couleur : les yeux de LUCID</small></span></button>
-<button class="hotspot" slot="hotspot-2" data-position="-0.099m 0.218m 0m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">2</span><span class="hs-text"><b>LiDAR RPLIDAR C1</b><small>Juge des mesures d’odométrie</small></span></button>
-<button class="hotspot" slot="hotspot-3" data-position="-0.015m 0.155m 0m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">3</span><span class="hs-text"><b>Jetson AGX Orin</b><small>Ordinateur de l’équipe, alimenté par un Traco 12&nbsp;V / 144&nbsp;W</small></span></button>
-<button class="hotspot" slot="hotspot-4" data-position="-0.13m 0.164m -0.068m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">4</span><span class="hs-text"><b>Pupitre de sécurité</b><small>Arrêt d’urgence, interrupteur général, fusible 10&nbsp;A</small></span></button>
-<button class="hotspot" slot="hotspot-5" data-position="-0.198m 0.11m 0m" data-normal="-1m 0m 0m" data-visibility-attribute="visible"><span class="hs-dot">5</span><span class="hs-text"><b>Batterie 20&nbsp;V</b><small>Batterie d’outillage, changée à chaud grâce aux diodes idéales</small></span></button>
-<button class="hotspot" slot="hotspot-6" data-position="-0.11m 0.06m 0.146m" data-normal="0m 0m 1m" data-visibility-attribute="visible"><span class="hs-dot">6</span><span class="hs-text"><b>Boîtier électronique</b><small>Pico 2, driver MDD10A, INA226, diodes idéales</small></span></button>
-<button class="hotspot" slot="hotspot-7" data-position="0m 0.05m 0.168m" data-normal="0m 0m 1m" data-visibility-attribute="visible"><span class="hs-dot">7</span><span class="hs-text"><b>Motorisation</b><small>Motoréducteurs planétaires 36-555 24&nbsp;V, encodeurs magnétiques</small></span></button>
-</model-viewer>
-<ol class="viewer3d-legend">
-<li><b>Caméra RealSense D435i</b> · Profondeur et couleur : les yeux de LUCID</li>
-<li><b>LiDAR RPLIDAR C1</b> · Juge des mesures d’odométrie</li>
-<li><b>Jetson AGX Orin</b> · Ordinateur de l’équipe, alimenté par un Traco 12&nbsp;V / 144&nbsp;W</li>
-<li><b>Pupitre de sécurité</b> · Arrêt d’urgence, interrupteur général, fusible 10&nbsp;A</li>
-<li><b>Batterie 20&nbsp;V</b> · Batterie d’outillage, changée à chaud grâce aux diodes idéales</li>
-<li><b>Boîtier électronique</b> · Pico 2, driver MDD10A, INA226, diodes idéales</li>
-<li><b>Motorisation</b> · Motoréducteurs planétaires 36-555 24&nbsp;V, encodeurs magnétiques</li>
-</ol>
-<div class="viewer3d-bar"><span>CAO Onshape · glisser pour tourner, pincer pour zoomer</span><button type="button" data-explode aria-pressed="false">Vue éclatée</button></div>
-</div>
+Rien à câbler, rien à régler, rien à deviner : l’équipe devait pouvoir se consacrer entièrement à ses algorithmes. Le modèle 3D en tête de page vient directement de la CAO Onshape ; le bouton « Vue éclatée » montre comment les étages s’empilent.
 
 | | |
 |---|---|

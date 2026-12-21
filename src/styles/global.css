@@ -414,49 +414,79 @@ ul {
 
 /* Visualiseur 3D intégré aux articles (model-viewer) */
 .viewer3d {
-  border: 1px solid var(--line);
+  position: relative;
+  margin-top: 10px;
   border-radius: var(--radius);
-  background: radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--surface-2) 100%);
+  /* Fond sombre dans les deux thèmes : le robot blanc ressort */
+  background: radial-gradient(ellipse at 50% 35%, #3a4047 0%, #1d2125 60%, #121417 100%);
   overflow: hidden;
+  color-scheme: dark;
 }
 
 .viewer3d model-viewer {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  max-height: 75vh;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
   --poster-color: transparent;
   --progress-bar-color: var(--accent);
 }
 
-.viewer3d-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--line);
-  font-size: 0.85rem;
-  color: var(--ink-3);
+@media (max-width: 700px) {
+  .viewer3d {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+
+  .viewer3d model-viewer {
+    aspect-ratio: 1 / 1;
+  }
+
 }
 
-.viewer3d-bar button {
+.viewer3d-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgb(255 255 255 / 0.6);
+  pointer-events: none;
+}
+
+.viewer3d-explode {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font: inherit;
+  font-size: 0.85rem;
   font-weight: 500;
-  color: var(--on-accent);
+  color: #fff;
   background: var(--accent);
   border: 0;
-  border-radius: var(--radius-sm);
-  padding: 6px 14px;
+  border-radius: 999px;
+  padding: 8px 14px;
   cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+/* Sur mobile, le bouton passe en haut pour être visible sans défiler */
+@media (max-width: 700px) {
+  .viewer3d-explode {
+    top: 12px;
+    bottom: auto;
+  }
 }
 
 .viewer3d .hotspot {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border: 0;
   background: none;
@@ -471,70 +501,49 @@ ul {
   pointer-events: none;
 }
 
+/* Petit point discret, zone de toucher de 26 px */
 .viewer3d .hs-dot {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
+  position: absolute;
+  inset: 8px;
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 85%, transparent), 0 1px 4px rgb(0 0 0 / 0.5);
 }
 
 .viewer3d .hs-text {
   display: none;
-  max-width: 220px;
-  padding: 4px 8px;
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 5px 9px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 0.75rem;
+  background: rgb(18 20 23 / 0.88);
+  color: #fff;
+  font-size: 0.78rem;
   line-height: 1.35;
   text-align: left;
 }
 
 .viewer3d .hs-text b {
+  display: block;
   font-weight: 600;
 }
 
 .viewer3d .hs-text small {
   display: block;
-  color: var(--ink-2);
+  color: rgb(255 255 255 / 0.72);
   font-size: 0.72rem;
 }
 
 .viewer3d .hotspot:hover,
-.viewer3d .hotspot:focus-visible,
 .viewer3d .hotspot:focus {
   z-index: 2;
 }
 
 .viewer3d .hotspot:hover .hs-text,
 .viewer3d .hotspot:focus .hs-text {
-  display: grid;
-}
-
-.viewer3d-legend {
-  margin: 0;
-  columns: 2 280px;
-  column-gap: 32px;
-  padding: 10px 14px 4px 34px;
-  border-top: 1px solid var(--line);
-  font-size: 0.82rem;
-  color: var(--ink-2);
-}
-
-.viewer3d-legend li {
-  break-inside: avoid;
-  margin-bottom: 6px;
-}
-
-.viewer3d.exploded .viewer3d-legend {
-  opacity: 0.5;
+  display: block;
 }

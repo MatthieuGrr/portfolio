@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import Viewer3D from '../../components/Viewer3D.astro';
 import { getProjects, formatDate, projectUrl, type Project } from '../../lib/projects';
 
 export async function getStaticPaths() {
@@ -51,6 +52,8 @@ const gallery = await Promise.all(
       <p class="eyebrow">{data.category}</p>
       <h1>{data.title}</h1>
       <p class="lead">{data.summary}</p>
+      {/* Le modèle 3D remplace la photo de couverture et remonte juste sous le titre */}
+      {data.model3d && <Viewer3D {...data.model3d} />}
 
       <div class="head-meta">
         <dl class="context">
@@ -79,16 +82,20 @@ const gallery = await Promise.all(
     </header>
 
     <div class="container">
-      <figure class:list={['cover', { tall: data.cover.width / data.cover.height < 1.4 }]}>
-        <Image
-          src={data.cover}
-          alt={data.coverAlt}
-          widths={[640, 960, 1400, 1920]}
-          sizes="(min-width: 1240px) 1160px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
+      {
+        !data.model3d && (
+          <figure class:list={['cover', { tall: data.cover.width / data.cover.height < 1.4 }]}>
+            <Image
+              src={data.cover}
+              alt={data.coverAlt}
+              widths={[640, 960, 1400, 1920]}
+              sizes="(min-width: 1240px) 1160px, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </figure>
+        )
+      }
 
       {
         data.stats.length > 0 && (
