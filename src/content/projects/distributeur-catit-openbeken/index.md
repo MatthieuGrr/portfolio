@@ -78,14 +78,3 @@ Je l'ai testé sur le distributeur (5 cas reproduits avant et après, 0 coupure)
 ![Carte Home Assistant du distributeur : prochain repas, total du jour en grammes, programme automatique et boutons de distribution](./home-assistant.png)
 
 Une carte simple : le prochain repas avec son poids, le total du jour, l'interrupteur du programme automatique, deux boutons de distribution immédiate, et des alertes qui n'apparaissent qu'en cas de blocage ou de réservoir vide. Le détail des 4 repas est sur une sous-vue.
-
-## Bilan et suite
-
-Le distributeur tourne depuis sur ce firmware, quatre repas par jour, sans aucun appel vers l'extérieur.
-
-Le plus long n'a pas été le firmware mais le capteur de portion : j'ai d'abord cherché une soudure ratée ou un connecteur débranché, avant de penser à compter les fronts par interruption. La prochaine fois, je passerai directement un analyseur logique sur la broche au lieu de faire des hypothèses.
-
-Reste à faire :
-- suivre la revue des trois contributions envoyées au projet OpenBeken ;
-- regarder ce qui est branché sur la broche PA13 : le firmware d’origine la lit sans jamais s’en servir, peut-être un capteur de sortie qui permettrait de vérifier que les croquettes tombent vraiment ;
-- une notification sur téléphone en cas de blocage ou de réservoir vide.
