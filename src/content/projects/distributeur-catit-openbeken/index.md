@@ -1,6 +1,6 @@
 ---
 title: Distributeur de croquettes libéré du cloud
-summary: Rétro-ingénierie du firmware Tuya d'un distributeur Catit, réécriture complète sous OpenBeken, et un bug MQTT trouvé puis corrigé pour huit familles de puces Wi-Fi.
+summary: Rétro-ingénierie du firmware Tuya d'un distributeur Catit, réécriture complète sous OpenBeken, et un bug MQTT trouvé, avec un correctif proposé pour huit familles de puces Wi-Fi.
 date: 2026-12-21
 category: Logiciel embarqué
 tags: [Rétro-ingénierie, Ghidra, OpenBeken, RTL8720CF, MQTT, Home Assistant, lwIP]
@@ -12,7 +12,7 @@ context:
 stats:
   - { value: '0', label: 'dépendance au cloud' }
   - { value: '100 %', label: 'des portions comptées juste (1, 2 et 10)' }
-  - { value: '8', label: 'familles de puces corrigées' }
+  - { value: '8', label: 'familles de puces couvertes par le correctif' }
   - { value: '3', label: 'contributions open source' }
 links:
   - { label: 'Article technique (Elektroda)', url: 'https://www.elektroda.com/rtvforum/topic4190006.html', kind: article }
@@ -63,7 +63,7 @@ En comptant les fronts **par interruption**, j'ai trouvé l'explication : le cap
 
 Résultat validé avec des croquettes : **1, 2 et 10 portions demandées = comptées = distribuées**, et une pesée à **5,7 g par portion**.
 
-## Un bug dans la pile réseau, corrigé en amont
+## Un bug dans la pile réseau, corrigé et proposé en amont
 
 Pendant l'intégration, chaque modification d'un réglage dans Home Assistant déconnectait le module du serveur MQTT pendant ~15 s.
 
