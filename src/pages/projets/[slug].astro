@@ -159,6 +159,10 @@ const gallery = await Promise.all(
   </article>
 </Base>
 
+<script>
+  if (document.querySelector('.viewer3d')) import('../../scripts/viewer3d');
+</script>
+
 <style>
   .head {
     padding-top: clamp(28px, 5vw, 56px);

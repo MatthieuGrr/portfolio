@@ -411,3 +411,130 @@ ul {
 .prose blockquote p + p {
   margin-top: 0.6em;
 }
+
+/* Visualiseur 3D intégré aux articles (model-viewer) */
+.viewer3d {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 40%, var(--surface) 0%, var(--surface-2) 100%);
+  overflow: hidden;
+}
+
+.viewer3d model-viewer {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  max-height: 75vh;
+  --poster-color: transparent;
+  --progress-bar-color: var(--accent);
+}
+
+.viewer3d-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+.viewer3d-bar button {
+  font: inherit;
+  font-weight: 500;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.viewer3d .hotspot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.viewer3d .hotspot[data-visible='false'],
+.viewer3d.exploded .hotspot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewer3d .hs-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.viewer3d .hs-text {
+  display: none;
+  max-width: 220px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.viewer3d .hs-text b {
+  font-weight: 600;
+}
+
+.viewer3d .hs-text small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 0.72rem;
+}
+
+.viewer3d .hotspot:hover,
+.viewer3d .hotspot:focus-visible,
+.viewer3d .hotspot:focus {
+  z-index: 2;
+}
+
+.viewer3d .hotspot:hover .hs-text,
+.viewer3d .hotspot:focus .hs-text {
+  display: grid;
+}
+
+.viewer3d-legend {
+  margin: 0;
+  columns: 2 280px;
+  column-gap: 32px;
+  padding: 10px 14px 4px 34px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.viewer3d-legend li {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+
+.viewer3d.exploded .viewer3d-legend {
+  opacity: 0.5;
+}

@@ -51,11 +51,33 @@ Alidade existait déjà comme plateforme d’apprentissage sous ROS 2 ([premier 
 
 Rien à câbler, rien à régler, rien à deviner : l’équipe devait pouvoir se consacrer entièrement à ses algorithmes.
 
+<div class="viewer3d">
+<model-viewer src="/models/alidade-v2.glb" alt="Modèle 3D interactif d’Alidade v2, issu de la CAO Onshape" camera-controls touch-action="pan-y" camera-orbit="50deg 70deg auto" min-camera-orbit="auto auto 0.25m" shadow-intensity="1" shadow-softness="0.8" environment-image="neutral" exposure="0.9" interaction-prompt="auto" loading="lazy">
+<button class="hotspot" slot="hotspot-1" data-position="0.05m 0.181m 0m" data-normal="1m 0m 0m" data-visibility-attribute="visible"><span class="hs-dot">1</span><span class="hs-text"><b>Caméra RealSense D435i</b><small>Profondeur et couleur : les yeux de LUCID</small></span></button>
+<button class="hotspot" slot="hotspot-2" data-position="-0.099m 0.218m 0m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">2</span><span class="hs-text"><b>LiDAR RPLIDAR C1</b><small>Juge des mesures d’odométrie</small></span></button>
+<button class="hotspot" slot="hotspot-3" data-position="-0.015m 0.155m 0m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">3</span><span class="hs-text"><b>Jetson AGX Orin</b><small>Ordinateur de l’équipe, alimenté par un Traco 12&nbsp;V / 144&nbsp;W</small></span></button>
+<button class="hotspot" slot="hotspot-4" data-position="-0.13m 0.164m -0.068m" data-normal="0m 1m 0m" data-visibility-attribute="visible"><span class="hs-dot">4</span><span class="hs-text"><b>Pupitre de sécurité</b><small>Arrêt d’urgence, interrupteur général, fusible 10&nbsp;A</small></span></button>
+<button class="hotspot" slot="hotspot-5" data-position="-0.198m 0.11m 0m" data-normal="-1m 0m 0m" data-visibility-attribute="visible"><span class="hs-dot">5</span><span class="hs-text"><b>Batterie 20&nbsp;V</b><small>Batterie d’outillage, changée à chaud grâce aux diodes idéales</small></span></button>
+<button class="hotspot" slot="hotspot-6" data-position="-0.11m 0.06m 0.146m" data-normal="0m 0m 1m" data-visibility-attribute="visible"><span class="hs-dot">6</span><span class="hs-text"><b>Boîtier électronique</b><small>Pico 2, driver MDD10A, INA226, diodes idéales</small></span></button>
+<button class="hotspot" slot="hotspot-7" data-position="0m 0.05m 0.168m" data-normal="0m 0m 1m" data-visibility-attribute="visible"><span class="hs-dot">7</span><span class="hs-text"><b>Motorisation</b><small>Motoréducteurs planétaires 36-555 24&nbsp;V, encodeurs magnétiques</small></span></button>
+</model-viewer>
+<ol class="viewer3d-legend">
+<li><b>Caméra RealSense D435i</b> · Profondeur et couleur : les yeux de LUCID</li>
+<li><b>LiDAR RPLIDAR C1</b> · Juge des mesures d’odométrie</li>
+<li><b>Jetson AGX Orin</b> · Ordinateur de l’équipe, alimenté par un Traco 12&nbsp;V / 144&nbsp;W</li>
+<li><b>Pupitre de sécurité</b> · Arrêt d’urgence, interrupteur général, fusible 10&nbsp;A</li>
+<li><b>Batterie 20&nbsp;V</b> · Batterie d’outillage, changée à chaud grâce aux diodes idéales</li>
+<li><b>Boîtier électronique</b> · Pico 2, driver MDD10A, INA226, diodes idéales</li>
+<li><b>Motorisation</b> · Motoréducteurs planétaires 36-555 24&nbsp;V, encodeurs magnétiques</li>
+</ol>
+<div class="viewer3d-bar"><span>CAO Onshape · glisser pour tourner, pincer pour zoomer</span><button type="button" data-explode aria-pressed="false">Vue éclatée</button></div>
+</div>
+
 | | |
 |---|---|
 | Mécanique | CAO Onshape entièrement reprise, nouvelles pièces imprimées, arceau de caméra, pupitre de sécurité |
 | Motorisation | 2 motoréducteurs planétaires 36-555 (24 V), driver Cytron MDD10A, encodeurs magnétiques |
-| Calcul | Jetson AGX Orin de l’équipe, alimentée par un convertisseur Traco 12 V / 144 W |
+| Calcul | Jetson AGX Orin de l’équipe, alimentée par un convertisseur Traco 12&nbsp;V / 144&nbsp;W |
 | Bas niveau | Raspberry Pi Pico 2 (RP2350), firmware C |
 | Capteurs | LiDAR RPLIDAR C1, caméra RealSense D435i, IMU BNO055, mesure tension et courant INA226 |
 | Énergie | Batterie d’outillage 20 V, diodes idéales vers une alimentation externe |
