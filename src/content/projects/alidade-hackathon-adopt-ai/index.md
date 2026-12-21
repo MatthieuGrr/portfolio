@@ -21,6 +21,7 @@ links:
   - { label: 'Firmware Pico 2 (v2.2.1)', url: 'https://github.com/MatthieuGrr/diffdrive_pico_firmware', kind: code }
   - { label: 'Article de l’ENSTA sur le hackathon', url: 'https://www.ensta.fr/actualites/victoire-dune-equipe-ensta-au-hackathon-robot-humanoide-defense', kind: article }
 gallery:
+  - { src: ./hackathon-roulage.jpg, alt: 'Alidade roule sur le sol de la salle du hackathon, des équipes travaillent aux tables en arrière-plan', caption: 'Sur place, au Grand Palais' }
   - { src: ./lucid-reel.jpg, alt: 'Image de la vidéo du pitch LUCID : vue caméra d’Alidade devant une valise, trajectoires candidates en bleu et trajectoire choisie en vert', caption: 'Le pitch LUCID : Alidade évite une valise, trajectoires imaginées en bleu' }
   - { src: ./lucid-simulation.jpg, alt: 'Même type de vue en simulation, sur un terrain forestier', caption: 'La même approche en simulation' }
   - { src: ./mujoco-vue.png, alt: 'Rendu du modèle MuJoCo d’Alidade vu de trois quarts', caption: 'Le modèle MuJoCo, généré depuis la CAO Onshape' }
@@ -40,6 +41,11 @@ C’est ce qui s’est passé. D’après l’équipe, Alidade a tourné **plus 
 Alidade existait déjà, comme plateforme d’apprentissage sous ROS 2 ([premier article](/projets/alidade-robot-ros2/)). Pour ce projet, j’en ai refait la mécanique, la motorisation, l’alimentation et le firmware.
 
 ## Le robot réel en vidéo
+
+<figure>
+<video src="/videos/alidade-hackathon-roulage.mp4" controls muted loop playsinline preload="metadata" width="480"></video>
+<figcaption>Alidade sur place, au Grand Palais, pendant le hackathon.</figcaption>
+</figure>
 
 <figure>
 <video src="/videos/alidade-lucid-reel.mp4" controls muted loop playsinline preload="metadata" width="768"></video>
