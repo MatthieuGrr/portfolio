@@ -556,3 +556,54 @@ ul {
 .viewer3d .hotspot:focus .hs-text {
   display: block;
 }
+
+/* Images et vidéos dans le corps d'un article, avec légende */
+.prose figure {
+  margin: 0;
+}
+
+.prose figure p {
+  margin: 0;
+}
+
+.prose figure img,
+.prose figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.prose figcaption {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.media-pair,
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Paire en portrait : même hauteur pour la photo et la vidéo */
+.media-pair.portrait img,
+.media-pair.portrait video {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Paire en paysage : l'une sous l'autre sur téléphone */
+@media (max-width: 600px) {
+  .media-pair:not(.portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.media-grid {
+  gap: 10px;
+}
