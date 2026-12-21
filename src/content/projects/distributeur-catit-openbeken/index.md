@@ -15,6 +15,7 @@ stats:
   - { value: '8', label: 'familles de puces corrigées' }
   - { value: '2', label: 'contributions intégrées à OpenBeken' }
 links:
+  - { label: 'Code source (script OpenBeken)', url: 'https://github.com/MatthieuGrr/catit-pixi-openbeken', kind: code }
   - { label: 'Article technique (Elektroda)', url: 'https://www.elektroda.com/rtvforum/topic4190006.html', kind: article }
   - { label: 'Correctif MQTT lwIP (PR #2355)', url: 'https://github.com/openshwprojects/OpenBK7231T_App/pull/2355', kind: code }
   - { label: 'Message vide ignoré (PR #2356)', url: 'https://github.com/openshwprojects/OpenBK7231T_App/pull/2356', kind: code }
