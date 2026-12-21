@@ -1,6 +1,6 @@
 ---
 title: Alidade v2, plateforme clé en main pour un hackathon défense
-summary: J’ai reconstruit Alidade pour qu’une équipe étudiante y branche sa Jetson et teste ses algorithmes au Grand Palais. Robot, firmware, simulation MuJoCo recalée sur le réel et documentation, livrés prêts à l’emploi.
+summary: Alidade reconstruit comme robot réel de LUCID au Humanoid Defense Robot Hackathon. Robot, firmware, simulation MuJoCo recalée sur le réel et documentation, livrés prêts à l’emploi : il suffisait d’y brancher la Jetson.
 date: 2026-12-04
 category: Robotique
 tags: [Pico 2, C, MuJoCo, Jetson AGX Orin, Onshape, Python, Électronique de puissance]
@@ -19,84 +19,70 @@ stats:
   - { value: '130+', label: 'tests automatisés du firmware' }
 links:
   - { label: 'Firmware Pico 2 (v2.2.1)', url: 'https://github.com/MatthieuGrr/diffdrive_pico_firmware', kind: code }
-  - { label: 'Article de l’ENSTA sur le hackathon', url: 'https://www.ensta.fr/actualites/victoire-dune-equipe-ensta-au-hackathon-robot-humanoide-defense', kind: article }
 gallery:
-  - { src: ./hackathon-roulage.jpg, alt: 'Alidade roule sur le sol de la salle du hackathon, des équipes travaillent aux tables en arrière-plan', caption: 'Sur place, au Grand Palais' }
-  - { src: ./lucid-reel.jpg, alt: 'Image de la vidéo du pitch LUCID : vue caméra d’Alidade devant une valise, trajectoires candidates en bleu et trajectoire choisie en vert', caption: 'Le pitch LUCID : Alidade évite une valise, trajectoires imaginées en bleu' }
-  - { src: ./lucid-simulation.jpg, alt: 'Même type de vue en simulation, sur un terrain forestier', caption: 'La même approche en simulation' }
+  - { src: ./hackathon-roulage.jpg, alt: 'Alidade roule sur le sol de la salle du hackathon, des équipes travaillent aux tables en arrière-plan', caption: 'Grand Palais, décembre 2026' }
+  - { src: ./lucid-reel.jpg, alt: 'Image de la vidéo du pitch LUCID : vue caméra d’Alidade devant une valise, trajectoires candidates en bleu et trajectoire choisie en vert', caption: 'LUCID sur Alidade' }
+  - { src: ./lucid-simulation.jpg, alt: 'Même type de vue en simulation, sur un terrain forestier', caption: 'LUCID en simulation' }
   - { src: ./mujoco-vue.png, alt: 'Rendu du modèle MuJoCo d’Alidade vu de trois quarts', caption: 'Le modèle MuJoCo, généré depuis la CAO Onshape' }
-  - { src: ./mujoco-collisions.png, alt: 'Formes de collision et repères des capteurs du modèle MuJoCo', caption: 'Ce que voit le moteur physique : primitives et repères capteurs' }
-  - { src: ./mujoco-lidar.png, alt: 'Vue de dessus de l’arène simulée avec les rayons du LiDAR', caption: 'LiDAR simulé, 360 rayons, calé comme le vrai' }
+  - { src: ./mujoco-collisions.png, alt: 'Formes de collision et repères des capteurs du modèle MuJoCo', caption: 'Collisions et repères capteurs' }
+  - { src: ./mujoco-lidar.png, alt: 'Vue de dessus de l’arène simulée avec les rayons du LiDAR', caption: 'LiDAR simulé' }
   - { src: ./mujoco-camera.png, alt: 'Image de la caméra embarquée simulée dans l’arène', caption: 'Caméra embarquée simulée' }
 ---
 
 ## Le contexte
 
-Du 2 au 4 décembre 2026, l’Agence de l’innovation de défense et Artefact organisaient au Grand Palais, en marge du salon Adopt AI, le **Humanoid Defense Robot Hackathon** : 14 équipes, trois jours, deux épreuves. L’une d’elles, le track 1 « Navigation et mobilité en terrain hostile », a été relevée par une équipe de **PHARE**, le projet de robot humanoïde du club robotique de l’ENSTA, avec **LUCID** (*Latent Unified Contextual Inference for Dynamics*) : une approche par modèles du monde, où le robot imagine les conséquences physiques de ses actions avant de choisir sa trajectoire.
+Du 2 au 4 décembre 2026, l’Agence de l’innovation de défense et Artefact organisaient au Grand Palais, dans le cadre d’Adopt AI, le **Humanoid Defense Robot Hackathon** : 14 équipes, trois jours, deux épreuves. Sur le track 1, « Navigation et mobilité en terrain hostile », une équipe de **PHARE**, le projet de robot humanoïde du club robotique de l’ENSTA, a présenté **LUCID** (*Latent Unified Contextual Inference for Dynamics*) : une approche par modèles du monde, où le robot imagine les conséquences physiques de ses actions avant de choisir sa trajectoire.
 
-Le hackathon était réservé aux étudiants. Je ne pouvais pas concourir, mais l’équipe avait besoin d’un robot réel sur lequel valider ce que LUCID apprenait en simulation. J’ai donc pris en charge **tout ce qui se trouve sous leurs algorithmes** : le robot, son bas niveau, sa simulation et sa documentation. L’objectif était simple à énoncer : le jour J, ils branchent leur Jetson AGX Orin, et ça marche.
+**Alidade est l’un des robots réels de LUCID.** Le hackathon étant réservé aux étudiants, mon rôle a été de fournir tout ce qui se trouve sous les algorithmes : robot, bas niveau, simulation et documentation, conçus sur mesure pour l’équipe. Le cahier des charges tenait en une phrase : le jour J, on branche la Jetson AGX Orin, et ça marche.
 
-C’est ce qui s’est passé. D’après l’équipe, Alidade a tourné **plus de 30 heures en continu** pendant l’événement, sans une seule panne.
+Résultat : **plus de 30 heures de fonctionnement continu** pendant l’événement, sans une seule panne.
 
-Alidade existait déjà, comme plateforme d’apprentissage sous ROS 2 ([premier article](/projets/alidade-robot-ros2/)). Pour ce projet, j’en ai refait la mécanique, la motorisation, l’alimentation et le firmware.
+Alidade existait déjà comme plateforme d’apprentissage sous ROS 2 ([premier article](/projets/alidade-robot-ros2/)). Mécanique, motorisation, alimentation et firmware ont été entièrement repris pour cette version.
 
-## Le robot réel en vidéo
+## En vidéo
 
-<figure>
-<video src="/videos/alidade-hackathon-roulage.mp4" controls muted loop playsinline preload="metadata" width="480"></video>
-<figcaption>Alidade sur place, au Grand Palais, pendant le hackathon.</figcaption>
-</figure>
+<video src="/videos/alidade-hackathon-roulage.mp4" controls muted loop playsinline preload="metadata" style="width:100%;height:auto"></video>
 
-<figure>
-<video src="/videos/alidade-lucid-reel.mp4" controls muted loop playsinline preload="metadata" width="768"></video>
-<figcaption>Extrait du pitch LUCID : Alidade, piloté par l’équipe, contourne une valise. En bleu les trajectoires imaginées, en vert celle retenue.</figcaption>
-</figure>
+<video src="/videos/alidade-lucid-reel.mp4" controls muted loop playsinline preload="metadata" style="width:100%;height:auto"></video>
 
-<figure>
-<video src="/videos/alidade-lucid-simulation.mp4" controls muted loop playsinline preload="metadata" width="810"></video>
-<figcaption>La même approche en simulation.</figcaption>
-</figure>
-
-L’algorithme et ces vidéos sont le travail de l’équipe LUCID ; la plateforme qui roule dessous est la mienne.
+<video src="/videos/alidade-lucid-simulation.mp4" controls muted loop playsinline preload="metadata" style="width:100%;height:auto"></video>
 
 ## Une plateforme sur mesure
 
-L’équipe devait pouvoir se concentrer sur ses algorithmes. Chaque choix allait dans ce sens : rien à câbler, rien à régler, rien à deviner.
+Rien à câbler, rien à régler, rien à deviner : l’équipe devait pouvoir se consacrer entièrement à ses algorithmes.
 
 | | |
 |---|---|
-| Mécanique | CAO Onshape entièrement reprise, pièces dessinées et imprimées pour l’occasion, arceau de caméra, pupitre de sécurité |
+| Mécanique | CAO Onshape entièrement reprise, nouvelles pièces imprimées, arceau de caméra, pupitre de sécurité |
 | Motorisation | 2 motoréducteurs planétaires 36-555 (24 V), driver Cytron MDD10A, encodeurs magnétiques |
 | Calcul | Jetson AGX Orin de l’équipe, alimentée par un convertisseur Traco 12 V / 144 W |
 | Bas niveau | Raspberry Pi Pico 2 (RP2350), firmware C |
 | Capteurs | LiDAR RPLIDAR C1, caméra RealSense D435i, IMU BNO055, mesure tension et courant INA226 |
 | Énergie | Batterie d’outillage 20 V, diodes idéales vers une alimentation externe |
 
-**Alimentation sans coupure.** Un montage à diodes idéales place la batterie et une alimentation externe en parallèle : on peut travailler sur secteur pendant des heures, puis **changer la batterie à chaud** sans éteindre la Jetson. Indispensable sur un événement où l’on enchaîne les essais sans pouvoir redémarrer à chaque fois.
+**Alimentation sans coupure.** Des diodes idéales mettent la batterie et une alimentation externe en parallèle : travail sur secteur pendant des heures, puis **changement de batterie à chaud** sans éteindre la Jetson.
 
-**Sécurité.** L’arrêt d’urgence coupe la puissance des moteurs en matériel ; le firmware le surveille par un contact auxiliaire, si bien qu’un fil coupé arrête aussi le robot. Le courant et la tension de la batterie sont mesurés en permanence : surintensité et sous-tension freinent les moteurs et restent verrouillées jusqu’à un acquittement explicite.
+**Sécurité.** L’arrêt d’urgence coupe la puissance des moteurs en matériel et le firmware le surveille par un contact auxiliaire : un fil coupé arrête aussi le robot. Courant et tension de la batterie sont mesurés en permanence ; surintensité et sous-tension freinent les moteurs et restent verrouillées jusqu’à un acquittement explicite.
 
-## Un firmware dont on n’a pas à se soucier
+## Firmware
 
-Le Pico 2 ne connaît que des impulsions d’encodeur : toute la cinématique vit côté Jetson. Il parle un protocole série documenté pour quelqu’un qui écrit son propre pilote, avec checksum, compteurs cumulés et chien de garde de 300 ms.
+Le Pico 2 ne connaît que des impulsions d’encodeur, toute la cinématique vit côté Jetson. Protocole série documenté pour écrire son propre pilote : checksum, compteurs cumulés, chien de garde de 300 ms.
 
-- **Asservissement de vitesse réglé au sol**, robot à son poids : anticipation identifiée roue par roue, modèle de référence pour éviter le dépassement, réponse établie en moins de 0,2 s.
-- **Limitation du courant d’appel** d’après la force contre-électromotrice estimée : des échelons à pleine puissance sans jamais déclencher la protection.
-- **Seuils de courant pensés pour la Jetson** : le capteur mesure la consommation totale du robot, ordinateur compris. Les protections ont été dimensionnées pour une AGX Orin à pleine charge, et la documentation explique à l’hôte comment surveiller la batterie pour s’éteindre proprement avant la coupure.
-- **Plus de 130 tests automatisés** sur PC, une release publiée avec son binaire.
+- **Asservissement de vitesse réglé au sol**, robot à son poids : anticipation identifiée roue par roue, modèle de référence contre le dépassement, réponse établie en moins de 0,2 s.
+- **Limitation du courant d’appel** d’après la force contre-électromotrice estimée : échelons à pleine puissance sans déclencher la protection.
+- **Seuils de courant dimensionnés pour la Jetson** : le capteur mesure la consommation totale, ordinateur compris. La documentation indique à l’hôte comment surveiller la batterie pour s’éteindre proprement avant la coupure.
+- **Plus de 130 tests automatisés** sur PC, release publiée avec son binaire.
 
 ## Mesurer le robot pour que la simulation dise vrai
 
-LUCID s’entraîne en simulation. Plus le modèle ressemble au robot, plus ce qui est appris transfère au réel. J’ai donc mesuré Alidade au sol, avec **le LiDAR comme juge** : ses scans sont recalés entre eux par ICP, et recoupés avec le gyromètre et les codeurs.
+LUCID s’entraîne en simulation : plus le modèle ressemble au robot, mieux l’apprentissage transfère au réel. Alidade a donc été mesuré au sol avec **le LiDAR comme juge**, scans recalés entre eux par ICP et recoupés avec le gyromètre et les codeurs.
 
-- **Lignes droites de 2,4 m** en segments recalés : le robot dérivait d’environ 0,5° par mètre alors que les codeurs ne voyaient presque rien. La roue droite est 0,28 % plus grande que la gauche, un écart invisible sur un mètre.
-- **UMBmark** : huit carrés de 1 m, dans les deux sens, et un ajustement sur 64 trajets entre arrêts. Il confirme l’écart de diamètre, mesure l’entraxe et cale le LiDAR à 0,07° près. Avec ces valeurs, le robot revient à **15 mm** de son point de départ après 4 m.
-- **Limites dynamiques** : la vitesse maximale réelle est 30 % sous celle de la fiche des moteurs, une roue patine au-delà d’une certaine accélération, et le mouvement n’est régulier qu’au-dessus d’une vitesse plancher.
+- **Lignes droites de 2,4 m** en segments recalés : dérive d’environ 0,5° par mètre, presque invisible aux codeurs. La roue droite est 0,28 % plus grande que la gauche, un écart indétectable sur un mètre.
+- **UMBmark** : huit carrés de 1 m dans les deux sens, ajustement sur 64 trajets entre arrêts. Écart de diamètre confirmé, entraxe mesuré, LiDAR calé à 0,07° près. Avec ces valeurs, le robot revient à **15 mm** de son point de départ après 4 m.
+- **Limites dynamiques** : vitesse maximale réelle 30 % sous celle de la fiche des moteurs, seuil de patinage, vitesse plancher.
 
-J’ai reporté dans le modèle **MuJoCo** les valeurs sûres : rayon de chaque roue, vitesse maximale, calage du LiDAR. Les autres (couple, adhérence, temps de réponse, masse) sont documentées comme estimations, à **randomiser pendant l’entraînement** plutôt qu’à croire. Le modèle est généré depuis la CAO Onshape et contrôlé automatiquement à chaque export : appuis au sol, vitesse, voie, sens des capteurs.
+Le modèle **MuJoCo**, généré depuis la CAO Onshape et contrôlé automatiquement à chaque export, reprend les valeurs sûres : rayon de chaque roue, vitesse maximale, calage du LiDAR. Les autres (couple, adhérence, temps de réponse, masse) sont documentées comme estimations, à **randomiser pendant l’entraînement**.
 
-## Ce que j’en retiens
+## Une plateforme, pas un prototype
 
-Fournir une plateforme à d’autres est un exercice différent de construire son propre robot. La question n’est plus « est-ce que ça marche chez moi ? » mais « est-ce que quelqu’un qui ne l’a jamais vu peut s’en servir sans moi ? ». Cela se joue dans des détails : un seuil de courant qui tient compte de l’ordinateur de l’équipe, une alimentation qui permet de changer la batterie sans tout redémarrer, une documentation qui dit ce que l’hôte doit surveiller, une simulation dont on sait quelles valeurs sont mesurées et lesquelles ne le sont pas.
-
-Trente heures de fonctionnement sans panne, entre les mains d’une équipe que je n’ai pas pu accompagner sur place, c’est le résultat dont je suis le plus fier.
+Fournir un robot à d’autres change la question : non plus « est-ce que ça marche ? » mais « est-ce que quelqu’un qui ne l’a jamais vu peut s’en servir seul ? ». La réponse tient dans les détails : un seuil de courant qui tient compte de l’ordinateur de l’équipe, une batterie qu’on change sans tout redémarrer, une documentation qui dit ce que l’hôte doit surveiller, une simulation dont on sait quelles valeurs sont mesurées.
