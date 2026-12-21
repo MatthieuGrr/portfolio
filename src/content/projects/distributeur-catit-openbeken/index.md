@@ -79,8 +79,13 @@ Je l'ai testé sur le distributeur (5 cas reproduits avant et après, 0 coupure)
 
 Une carte simple : le prochain repas avec son poids, le total du jour, l'interrupteur du programme automatique, deux boutons de distribution immédiate, et des alertes qui n'apparaissent qu'en cas de blocage ou de réservoir vide. Le détail des 4 repas est sur une sous-vue.
 
-## Ce que j'en retiens
+## Bilan et suite
 
-- **Mesurer avant de conclure** : le capteur « mort » marchait parfaitement, c'est la méthode de lecture qui était inadaptée.
-- **Comprendre pourquoi un choix a été fait** avant de proposer une correction : les SDK sont restés en lwIP 2.0 pour une bonne raison, le correctif devait donc être un rétroportage ciblé et non une mise à jour.
-- **Documenter pour les autres** : l'article technique, la fiche appareil et les contributions servent à tous ceux qui ont le même distributeur ou la même puce.
+Le distributeur tourne depuis sur ce firmware, quatre repas par jour, sans aucun appel vers l'extérieur.
+
+Le plus long n'a pas été le firmware mais le capteur de portion : j'ai d'abord cherché une soudure ratée ou un connecteur débranché, avant de penser à compter les fronts par interruption. La prochaine fois, je passerai directement un analyseur logique sur la broche au lieu de faire des hypothèses.
+
+Reste à faire :
+- suivre la revue des trois contributions envoyées au projet OpenBeken ;
+- exploiter le second capteur infrarouge (PA13), lu par le firmware d'origine mais jamais utilisé, pour vérifier que les croquettes tombent vraiment ;
+- une notification sur téléphone en cas de blocage ou de réservoir vide.
