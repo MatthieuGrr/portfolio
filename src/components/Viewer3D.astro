@@ -26,8 +26,8 @@ const { src, alt, hotspots } = Astro.props;
     shadow-intensity="1.4"
     shadow-softness="0.6"
     environment-image="neutral"
-    exposure="1.05"
-    tone-mapping="aces"
+    exposure="1"
+    tone-mapping="neutral"
   >
     {
       hotspots.map((h, i) => (
@@ -50,7 +50,7 @@ const { src, alt, hotspots } = Astro.props;
   </model-viewer>
   <p class="viewer3d-hint">CAO Onshape · glisser pour tourner, toucher un point</p>
   <button type="button" class="viewer3d-explode" data-explode aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6.5l9 4.5 9-4.5z"></path><path d="m3 12 9 4.5 9-4.5"></path><path d="m3 17.5 9 4.5 9-4.5"></path></svg>
     <span>Vue éclatée</span>
   </button>
 </div>

@@ -420,15 +420,13 @@ ul {
   position: relative;
   margin-top: 10px;
   border-radius: var(--radius);
-  /* Fond sombre dans les deux thèmes : le robot blanc ressort */
+  border: 1px solid var(--line);
   background: radial-gradient(
-    ellipse at 50% 35%,
-    #3a4047 0%,
-    #1d2125 60%,
-    #121417 100%
+    ellipse at 50% 40%,
+    var(--surface) 0%,
+    var(--surface-2) 100%
   );
   overflow: hidden;
-  color-scheme: dark;
 }
 
 .viewer3d model-viewer {
@@ -445,6 +443,7 @@ ul {
   .viewer3d {
     margin-inline: calc(-1 * var(--gutter));
     border-radius: 0;
+    border-inline: 0;
   }
 
   .viewer3d model-viewer {
@@ -458,7 +457,7 @@ ul {
   bottom: 12px;
   margin: 0;
   font-size: 0.78rem;
-  color: rgb(255 255 255 / 0.6);
+  color: var(--ink-3);
   pointer-events: none;
 }
 
