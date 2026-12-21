@@ -1,6 +1,6 @@
 ---
 title: Distributeur de croquettes libéré du cloud
-summary: Rétro-ingénierie du firmware Tuya d'un distributeur Catit, réécriture complète sous OpenBeken, et un bug MQTT trouvé, avec un correctif proposé pour huit familles de puces Wi-Fi.
+summary: Rétro-ingénierie du firmware Tuya d'un distributeur Catit, réécriture complète sous OpenBeken, et un bug MQTT trouvé puis corrigé dans OpenBeken pour huit familles de puces Wi-Fi.
 date: 2026-12-21
 category: Logiciel embarqué
 tags: [Rétro-ingénierie, Ghidra, OpenBeken, RTL8720CF, MQTT, Home Assistant, lwIP]
@@ -12,8 +12,8 @@ context:
 stats:
   - { value: '0', label: 'dépendance au cloud' }
   - { value: '100 %', label: 'des portions comptées juste (1, 2 et 10)' }
-  - { value: '8', label: 'familles de puces couvertes par le correctif' }
-  - { value: '3', label: 'contributions open source' }
+  - { value: '8', label: 'familles de puces corrigées' }
+  - { value: '2', label: 'contributions intégrées à OpenBeken' }
 links:
   - { label: 'Article technique (Elektroda)', url: 'https://www.elektroda.com/rtvforum/topic4190006.html', kind: article }
   - { label: 'Correctif MQTT lwIP (PR #2355)', url: 'https://github.com/openshwprojects/OpenBK7231T_App/pull/2355', kind: code }
@@ -63,7 +63,7 @@ En comptant les fronts **par interruption**, j'ai trouvé l'explication : le cap
 
 Résultat validé avec des croquettes : **1, 2 et 10 portions demandées = comptées = distribuées**, et une pesée à **5,7 g par portion**.
 
-## Un bug dans la pile réseau, corrigé et proposé en amont
+## Un bug dans la pile réseau, corrigé en amont
 
 Pendant l'intégration, chaque modification d'un réglage dans Home Assistant déconnectait le module du serveur MQTT pendant ~15 s.
 
@@ -71,7 +71,7 @@ Pendant l'intégration, chaque modification d'un réglage dans Home Assistant d�
 - **Ampleur** : le même bug touche **8 familles de puces** supportées par OpenBeken (Realtek, Winner Micro, Lightning Semi, RDA, XRadio).
 - **Correctif** : rétroportage ciblé du correctif officiel de lwIP (2018), appliqué au moment de la compilation, sans changer la version de lwIP : les constructeurs l'ont figée pour leurs bibliothèques Wi-Fi binaires.
 
-Je l'ai testé sur le distributeur (5 cas reproduits avant et après, 0 coupure), puis proposé au projet. Un mainteneur a vérifié la liste des plateformes touchées ; la CI compile les 8 plateformes et passe. Une seconde contribution fait ignorer les messages vides au lieu de remettre un canal à 0, avec un **test unitaire** qui échoue sans le correctif.
+Je l'ai testé sur le distributeur (5 cas reproduits avant et après, 0 coupure), puis proposé au projet. Après relecture par un mainteneur, qui a vérifié la liste des plateformes touchées et testé le script de correction, il a été intégré à OpenBeken (version 1.18.329), et le distributeur tourne désormais sur cette version officielle. Une seconde contribution, intégrée elle aussi, fait ignorer les messages vides au lieu de remettre un canal à 0, avec un **test unitaire** qui échoue sans le correctif.
 
 ## Intégration Home Assistant
 
