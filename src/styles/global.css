@@ -1,5 +1,5 @@
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
@@ -17,8 +17,11 @@
   --on-accent: #ffffff;
   --ok: #15803d;
 
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -30,7 +33,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --bg: #0e1012;
     --surface: #15181b;
     --surface-2: #1c2024;
@@ -48,7 +51,7 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --bg: #0e1012;
   --surface: #15181b;
   --surface-2: #1c2024;
@@ -356,13 +359,13 @@ ul {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .astro-code,
-  :root:not([data-theme='light']) .astro-code span {
+  :root:not([data-theme="light"]) .astro-code,
+  :root:not([data-theme="light"]) .astro-code span {
     color: var(--shiki-dark) !important;
   }
 }
-:root[data-theme='dark'] .astro-code,
-:root[data-theme='dark'] .astro-code span {
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark) !important;
 }
 
@@ -418,7 +421,12 @@ ul {
   margin-top: 10px;
   border-radius: var(--radius);
   /* Fond sombre dans les deux thèmes : le robot blanc ressort */
-  background: radial-gradient(ellipse at 50% 35%, #3a4047 0%, #1d2125 60%, #121417 100%);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #3a4047 0%,
+    #1d2125 60%,
+    #121417 100%
+  );
   overflow: hidden;
   color-scheme: dark;
 }
@@ -442,7 +450,6 @@ ul {
   .viewer3d model-viewer {
     aspect-ratio: 1 / 1;
   }
-
 }
 
 .viewer3d-hint {
@@ -495,7 +502,7 @@ ul {
   transition: opacity 0.3s;
 }
 
-.viewer3d .hotspot[data-visible='false'],
+.viewer3d .hotspot[data-visible="false"],
 .viewer3d.exploded .hotspot {
   opacity: 0;
   pointer-events: none;
@@ -507,7 +514,9 @@ ul {
   inset: 8px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 85%, transparent), 0 1px 4px rgb(0 0 0 / 0.5);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 85%, transparent),
+    0 1px 4px rgb(0 0 0 / 0.5);
 }
 
 .viewer3d .hs-text {
