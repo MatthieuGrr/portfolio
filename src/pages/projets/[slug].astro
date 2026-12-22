@@ -316,16 +316,10 @@ const gallery = await Promise.all(
     padding-block: clamp(40px, 6vw, 72px);
   }
 
-  @media (min-width: 960px) {
-    .layout {
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: 64px;
-    }
-    .side {
-      position: sticky;
-      top: calc(var(--header-h) + 24px);
-      align-self: start;
-    }
+  /* Une seule colonne de lecture, centrée, technologies au-dessus du texte */
+  .layout {
+    max-width: 68ch;
+    margin-inline: auto;
   }
 
   .side .eyebrow {
