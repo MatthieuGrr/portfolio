@@ -74,7 +74,7 @@ Rien à câbler, rien à régler, rien à deviner : l’équipe devait pouvoir s
 
 Le Pico 2 ne connaît que des impulsions d’encodeur, toute la cinématique vit côté Jetson. Protocole série documenté pour écrire son propre pilote : checksum, compteurs cumulés, chien de garde de 300 ms.
 
-- **Asservissement de vitesse réglé au sol**, robot à son poids : anticipation identifiée roue par roue, modèle de référence contre le dépassement, réponse établie en moins de 0,2 s.
+- **Asservissement de vitesse réglé au sol**, robot à son poids : anticipation identifiée roue par roue, modèle de référence contre le dépassement, réponse établie en 0,2 s.
 - **Limitation du courant d’appel** d’après la force contre-électromotrice estimée : échelons à pleine puissance sans déclencher la protection.
 - **Seuils de courant dimensionnés pour la Jetson** : le capteur mesure la consommation totale, ordinateur compris. La documentation indique à l’hôte comment surveiller la batterie pour s’éteindre proprement avant la coupure.
 - **Plus de 130 tests automatisés** sur PC, release publiée avec son binaire.
@@ -116,7 +116,7 @@ Un modèle tiré de la CAO reste théorique. Alidade a donc été mesuré au sol
 
 - **Lignes droites de 2,4 m** en segments recalés : dérive d’environ 0,5° par mètre, presque invisible aux codeurs. La roue droite est 0,28 % plus grande que la gauche, un écart indétectable sur un mètre.
 - **UMBmark** : huit carrés de 1 m dans les deux sens, ajustement sur 64 trajets entre arrêts. Écart de diamètre confirmé, entraxe mesuré, LiDAR calé à 0,07° près. Avec ces valeurs, le robot revient à **15 mm** de son point de départ après 4 m.
-- **Limites dynamiques** : vitesse maximale réelle 30 % sous celle de la fiche des moteurs, seuil de patinage, vitesse plancher.
+- **Limites dynamiques** : vitesse maximale réelle près de 30 % sous celle de la fiche des moteurs, seuil de patinage, vitesse plancher.
 
 Le modèle MuJoCo reprend les valeurs sûres : rayon de chaque roue, vitesse maximale, calage du LiDAR. Les autres (couple, adhérence, temps de réponse, masse) sont documentées comme estimations, à **randomiser pendant l’entraînement**.
 
