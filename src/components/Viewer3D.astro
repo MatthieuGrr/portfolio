@@ -1,0 +1,56 @@
+---
+// Modèle 3D interactif (model-viewer) en tête de page projet.
+// Pastilles discrètes : le nom s'affiche au survol ou au toucher.
+interface Props {
+  src: string;
+  alt: string;
+  hotspots: { label: string; detail?: string; position: string; normal: string }[];
+}
+const { src, alt, hotspots } = Astro.props;
+---
+
+<div class="viewer3d">
+  <model-viewer
+    src={src}
+    alt={alt}
+    loading="eager"
+    camera-controls
+    touch-action="pan-y"
+    camera-orbit="40deg 72deg auto"
+    min-camera-orbit="auto auto 0.25m"
+    max-camera-orbit="auto auto 2.5m"
+    auto-rotate
+    auto-rotate-delay="0"
+    rotation-per-second="14deg"
+    interaction-prompt="none"
+    shadow-intensity="1.4"
+    shadow-softness="0.6"
+    environment-image="neutral"
+    exposure="1"
+    tone-mapping="neutral"
+  >
+    {
+      hotspots.map((h, i) => (
+        <button
+          class="hotspot"
+          slot={`hotspot-${i + 1}`}
+          data-position={h.position}
+          data-normal={h.normal}
+          data-visibility-attribute="visible"
+          aria-label={h.detail ? `${h.label} : ${h.detail}` : h.label}
+        >
+          <span class="hs-dot" />
+          <span class="hs-text">
+            <b>{h.label}</b>
+            {h.detail && <small>{h.detail}</small>}
+          </span>
+        </button>
+      ))
+    }
+  </model-viewer>
+  <p class="viewer3d-hint">CAO Onshape · glisser pour tourner, toucher un point</p>
+  <button type="button" class="viewer3d-explode" data-explode aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6.5l9 4.5 9-4.5z"></path><path d="m3 12 9 4.5 9-4.5"></path><path d="m3 17.5 9 4.5 9-4.5"></path></svg>
+    <span>Vue éclatée</span>
+  </button>
+</div>

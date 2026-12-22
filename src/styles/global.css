@@ -1,5 +1,5 @@
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
 /* ── Tokens ─────────────────────────────────────────────────────────────── */
 :root {
@@ -17,8 +17,11 @@
   --on-accent: #ffffff;
   --ok: #15803d;
 
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sans:
+    "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --max: 1160px;
   --gutter: clamp(16px, 4vw, 40px);
@@ -30,7 +33,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme="light"]) {
     --bg: #0e1012;
     --surface: #15181b;
     --surface-2: #1c2024;
@@ -48,7 +51,7 @@
   }
 }
 
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --bg: #0e1012;
   --surface: #15181b;
   --surface-2: #1c2024;
@@ -356,13 +359,13 @@ ul {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .astro-code,
-  :root:not([data-theme='light']) .astro-code span {
+  :root:not([data-theme="light"]) .astro-code,
+  :root:not([data-theme="light"]) .astro-code span {
     color: var(--shiki-dark) !important;
   }
 }
-:root[data-theme='dark'] .astro-code,
-:root[data-theme='dark'] .astro-code span {
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
   color: var(--shiki-dark) !important;
 }
 
@@ -410,4 +413,196 @@ ul {
 
 .prose blockquote p + p {
   margin-top: 0.6em;
+}
+
+/* Visualiseur 3D intégré aux articles (model-viewer) */
+.viewer3d {
+  position: relative;
+  margin-top: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    var(--surface) 0%,
+    var(--surface-2) 100%
+  );
+  overflow: hidden;
+}
+
+.viewer3d model-viewer {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 78vh;
+  --poster-color: transparent;
+  --progress-bar-color: var(--accent);
+}
+
+@media (max-width: 700px) {
+  .viewer3d {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+    border-inline: 0;
+  }
+
+  .viewer3d model-viewer {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.viewer3d-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  pointer-events: none;
+}
+
+.viewer3d-explode {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+/* Sur mobile, le bouton passe en haut pour être visible sans défiler */
+@media (max-width: 700px) {
+  .viewer3d-explode {
+    top: 12px;
+    bottom: auto;
+  }
+}
+
+.viewer3d .hotspot {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.viewer3d .hotspot[data-visible="false"],
+.viewer3d.exploded .hotspot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Petit point discret, zone de toucher de 26 px */
+.viewer3d .hs-dot {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 85%, transparent),
+    0 1px 4px rgb(0 0 0 / 0.5);
+}
+
+.viewer3d .hs-text {
+  display: none;
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: rgb(18 20 23 / 0.88);
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.viewer3d .hs-text b {
+  display: block;
+  font-weight: 600;
+}
+
+.viewer3d .hs-text small {
+  display: block;
+  color: rgb(255 255 255 / 0.72);
+  font-size: 0.72rem;
+}
+
+.viewer3d .hotspot:hover,
+.viewer3d .hotspot:focus {
+  z-index: 2;
+}
+
+.viewer3d .hotspot:hover .hs-text,
+.viewer3d .hotspot:focus .hs-text {
+  display: block;
+}
+
+/* Images et vidéos dans le corps d'un article, avec légende */
+.prose figure {
+  margin: 0;
+}
+
+.prose figure p {
+  margin: 0;
+}
+
+.prose figure img,
+.prose figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.prose figcaption {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--ink-3);
+}
+
+.media-pair,
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+/* Paire en portrait : même hauteur pour la photo et la vidéo */
+.media-pair.portrait img,
+.media-pair.portrait video {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* Paire en paysage : l'une sous l'autre sur téléphone */
+@media (max-width: 600px) {
+  .media-pair:not(.portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.media-grid {
+  gap: 10px;
 }
