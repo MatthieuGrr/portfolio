@@ -3,11 +3,11 @@ title: Marianne, UGV vainqueur de l’ARES Makeathon
 summary: Robot terrestre de 48 kg pour la logistique, la reconnaissance et la détection NRBC. 1re place au Makeathon de l’Agence européenne de défense.
 date: 2025-05-15
 category: Robotique
+featured: true
+order: 2
 tags: [Onshape, Usinage, ROS 2, Bus CAN, ESP32, KiCad, ExpressLRS]
 cover: ./cover.jpg
 coverAlt: Le robot Marianne sur le terrain, badge « Competition Winner » sur le flanc
-featured: true
-order: 2
 context:
   lieu: Cracovie, Pologne
   equipe: French Touch

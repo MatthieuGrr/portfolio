@@ -3,10 +3,10 @@ title: Coupe de France de Robotique 2026 avec FIPATECH
 summary: Robot principal autonome et PAMI pour l’édition « Winter is Coming ». L’équipe passe de la 77e à la 17e place sur 89.
 date: 2026-05-13
 category: Robotique
+order: 7
 tags: [Robotique autonome, Navigation, Stratégie de match, Travail d’équipe]
 cover: ./cover.jpg
 coverAlt: L’équipe FIPATECH posant avec son robot
-order: 6
 context:
   lieu: La Roche-sur-Yon
   equipe: FIPATECH

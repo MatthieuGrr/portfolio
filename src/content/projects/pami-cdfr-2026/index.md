@@ -3,11 +3,11 @@ title: PAMI, robot mobile open source sur ESP32-S3
 summary: Firmware FreeRTOS, PCB KiCad et outils de supervision Python pour les robots secondaires de la Coupe de France de Robotique 2026.
 date: 2026-05-16
 category: Robotique
+featured: true
+order: 3
 tags: [ESP32-S3, ESP-IDF, FreeRTOS, KiCad 9, Python, Onshape]
 cover: ./cover.jpg
 coverAlt: Le PAMI assemblé, châssis imprimé en 3D noir
-featured: true
-order: 3
 context:
   lieu: La Roche-sur-Yon
   equipe: FIPATECH
