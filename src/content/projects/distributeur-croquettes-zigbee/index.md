@@ -3,10 +3,10 @@ title: Distributeur de croquettes connecté
 summary: Boîte à croquettes déverrouillable à distance via Zigbee et Home Assistant. Firmware ESP-IDF, mécanisme à élastiques, moins de 20 € de matériel.
 date: 2025-12-01
 category: Électronique
+order: 8
 tags: [ESP-IDF, Zigbee, Home Assistant, Onshape, Impression 3D]
 cover: ./cover.jpg
 coverAlt: Deux chats mangeant dans le distributeur imprimé en 3D, couvercle ouvert
-order: 5
 context:
   equipe: Projet personnel
   duree: environ 10 h

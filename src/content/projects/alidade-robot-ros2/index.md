@@ -3,11 +3,10 @@ title: Alidade, robot mobile autonome sous ROS 2
 summary: Base différentielle conçue de bout en bout, du firmware moteur à l’interface web. SLAM, navigation Nav2 et docking guidé par vision, avec chaque réglage mesuré sur le robot.
 date: 2026-10-08
 category: Robotique
+order: 4
 tags: [ROS 2 Jazzy, ros2_control, Nav2, C / C++, Pico 2, Python, Gazebo, Onshape]
 cover: ./cover.jpg
 coverAlt: Alidade sur fond orange, avec sa caméra RealSense à l’avant et son LiDAR sur le dessus
-featured: true
-order: 1
 context:
   equipe: Projet personnel
   role: 'Mené seul : CAO, électronique, firmware, ROS 2'

@@ -3,10 +3,11 @@ title: Alidade v2, plateforme clé en main pour un hackathon défense
 summary: 'Alidade reconstruit comme robot réel de LUCID au Humanoid Defense Robot Hackathon. Robot, firmware, simulation MuJoCo recalée sur le réel et documentation, livrés prêts à l’emploi : il suffisait d’y brancher la Jetson.'
 date: 2026-12-04
 category: Robotique
+featured: true
+order: 1
 tags: [Pico 2, C, MuJoCo, Jetson AGX Orin, Onshape, Python, Électronique de puissance]
 cover: ./cover.jpg
 coverAlt: Alidade v2 sur une table basse, LiDAR sur le dessus, caméra RealSense sur son arceau blanc et pupitre d’arrêt d’urgence à l’arrière
-featured: true
 context:
   lieu: Grand Palais, Paris
   equipe: 'PHARE (ENSTA), équipe LUCID'

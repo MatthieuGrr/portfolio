@@ -3,6 +3,7 @@ title: Distributeur de croquettes libéré du cloud
 summary: Rétro-ingénierie du firmware Tuya d'un distributeur Catit, réécriture complète sous OpenBeken, et un bug MQTT trouvé puis corrigé dans OpenBeken pour huit familles de puces Wi-Fi.
 date: 2026-12-21
 category: Logiciel embarqué
+order: 6
 tags: [Rétro-ingénierie, Ghidra, OpenBeken, RTL8720CF, MQTT, Home Assistant, lwIP]
 cover: ./cover.jpg
 coverAlt: Distributeur de croquettes Catit Pixi blanc, gamelle remplie de croquettes
